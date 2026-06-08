@@ -1,0 +1,181 @@
+<div class="cabecalho">
+    {{#with dados}}
+    <div class="cabecalho">
+        <label for="">Romaneio: {{ZO_NUMOS}} Placa: {{ZO_PLACA}} Carga: {{ZO_CARGA}}</label>
+        {{!-- <input type="text" name="idRomaneio" value="{{ZO_NUMOS}}"> --}}
+        <label for="">Pedido: <strong>{{ZO_PEDIDO}}</strong></label>
+        <label for="">Cliente: <strong>{{A1_NOME}}</strong></label>
+        {{!-- <input type="text" name="idCliente" value="{{A1_NOME}}"> --}}
+        <label for="">Produto: <strong>Liga {{B1_XGRLIGA}} Variante {{B1_XVARIAN}} Bitola {{B1_XBITOLA}} POL</strong></label>
+        <label for=""><strong>{{B1_DESC}} </strong></label>
+        {{!-- <input type="text" value="{{B1_XGRLIGA}} {{B1_XVARIAN}} {{B1_XBITOLA}}"> --}}
+        <label for="">Peso: <strong>{{formatNumber ZO_QUANT 2}} Kgs</strong></label>
+        {{!-- <input type="text" value="{{B1_XGRLIGA}} {{B1_XVARIAN}} {{B1_XBITOLA}}"> --}}
+        <label for="">Observacao: <strong>{{ZO_OBS}}</strong></label>
+        {{!-- <input type="text" value="{{B1_XGRLIGA}} {{B1_XVARIAN}} {{B1_XBITOLA}}"> --}}
+    </div>
+    <div class="content_quantidades">
+        <h5>Quantidades</h5>
+        <div class="quantidades">
+            <div class="group">
+                <label for="">Qtd Solicitada</label>
+                <input type="number" value="{{ZO_XQTAMAR}}" step="0.00">
+            </div>
+            <div class="group">
+                <label for="">Qtde Coletada</label>
+                <input type="number" value="{{SEPARADOS}}">
+            </div>
+            <div class="group">
+                <label for="">Qtde a Separar</label>
+                <input type="number" class="saldo" value="{{SALDO}}">
+            </div>
+        </div>
+    </div>
+    {{/with}}
+</div>
+<hr>
+<form action="/separar?id={{dados.ZO_NUMOS}}" method="post" class="form" onsubmit="return confirmarEnvio();">
+    <div class="confirmar">
+        <div class="input_group">
+            <label for="">SKU</label>
+            <input type="text" name="idProduto" value="{{dados.ZO_COD}}" readonly>
+        </div>
+    </div>
+    {{!-- <div class="input_group">
+        <label for="">Local</label>
+        <input type="text" name="idLocal" value="{{dados.B1_LOCPAD}}" readonly>
+    </div> --}}
+    <hr>
+    <div class="confirmar">
+        <h5>Informe o Amarrado baixo</h5>
+    </div>
+    <div class="confirmar">
+        <div class="group">
+            {{!-- <label for="">Amarrado</label> --}}
+            <input type="text" name="lote" class="lote" id="lote">
+        </div>
+        <div class="group">
+            <button class="btn btn-primary">Confirmar</button>
+        </div>
+    </div>
+</form>
+<hr>
+<h5>Itens separados</h5>
+<table class="table table-sm table-bordered" >
+    <thead>
+        <th>Seq</th>
+        <th>Item SZP</th>
+        <th>Amarrado</th>
+        <th>Qtde (Kgs)</th>
+        <th>Qtde (Pcs)</th>
+        <th>Doc SDD</th>
+    </thead>
+    <tbody>
+        {{#each separados}}
+        <tr>
+            <td>{{INDICE}}</td>
+            <td>{{ZP_ITEM}}</td>
+            <td>{{ZP_LOTECTL}}</td>
+            <td class="number">{{ZP_QUANT}}</td>
+            <td class="number">{{DD_QTSEGUM}}</td>
+            <td>{{ZP_DOCSDD}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+<h5>Saldo em estoque</h5>
+<div class="estoque" hidden>
+    <table class="table table-sm table-bordered">
+        <thead>
+            <th>AMARRADO</th>
+            <th>PESO</th>
+            <th>PECAS</th>
+            {{!-- <th>INDISPONIVEL</th> --}}
+        </thead>
+        <tbody>
+            {{#each lotesSB8}}
+            <tr>
+                <td onclick="selecionar(this)" data-lote="{{B8_LOTECTL}}" class="btn btn-primary">{{B8_LOTECTL}}</td>
+                <td class="number">{{B8_SALDO}}</td>
+                <td class="number">{{B8_SALDO2}}</td>
+                {{!-- <td class="number">{{B8_EMPENHO}}</td> --}}
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>
+
+<style>
+    .form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .cabecalho {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid black;
+    }
+    .lote {
+        background-color: yellow;
+    }
+
+    .number {
+        text-align: right;
+    }
+
+    .saldo {
+        background-color: blueviolet;
+        color: white;
+    }
+
+    .quantidades {
+        display: flex;
+        flex-direction: row;
+        padding: 5px;
+        border: 1px solid black;
+    }
+
+    .content_quantidades {
+        text-align: center;
+    }
+
+    .group {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2px;
+    }
+
+    .group>input {
+        width: 33%;
+        text-align: center;
+    }
+
+    .group>.lote {
+        width: 100%;
+        text-align: center;
+    }
+
+    .confirmar {
+        display: flex;
+        flex-direction: row;
+        border: 1px solid black;
+        justify-content: space-between;
+        align-items: center;
+        justify-content: center;
+        padding: 5px;
+    }
+</style>
+<script>
+    function selecionar(e) {
+        console.log(e.getAttribute('data-lote'))
+        document.getElementById('lote').value = e.getAttribute('data-lote')
+    }
+</script>
+
+<script>
+    function confirmarEnvio() {
+        return confirm('Confirma alocacao deste amarrado' + document.getElementById('lote').value + '? Esta ação não pode ser desfeita.');
+    }
+</script>

@@ -1,0 +1,41 @@
+<h3>Romaneios</h3>
+<table class="table table-bordered table-sm">
+    <thead>
+        <th>OS</th>
+        <th>Data</th>
+        <th>Status</th>
+        <th>Observacao</th>
+        <th>Placa/Carga</th>
+        <th>Cliente</th>
+        <th>Produto</th>
+        <th>Amarrados</th>
+        <th>Separados</th>
+        <th>Peso (Kgs)</th>
+        <th>Disponivel</th>
+        <th>SKU</th>
+        <th>Pedido</th>
+    </thead>
+    <tbody>
+        {{#each oss}}
+        <tr class="{{STATUS_ESTOQUE}}">
+            <td><a href="/romaneio?id={{ZO_NUMOS}}" class="btn btn-primary">{{ZO_NUMOS}}</a></td>
+            <td>{{formatDate DATA_SEPARACAO}}</td>
+            <td>{{STATUS}}</td>
+            <td>{{ZO_OBS}}</td>
+            <td>{{ZO_PLACA}}/{{ZO_CARGA}}</td>
+            <td>{{A1_NOME}}</td>
+            <td>{{B1_XGRLIGA}} {{B1_XVARIAN}} {{B1_XBITOLA}} POL {{B1_XCOMPRI}} MM</td>
+            <td>{{ZO_XQTAMAR}}</td>
+            <td>{{ZO_VOLUMES}}</td>
+            <td style="text-align: right;">{{formatNumber ZO_QUANT 2}}</td>
+            <td><input type="number" value="{{formatNumber DISPONIVEL 2}}"></td>
+            <td>{{ZO_COD}}</td>
+            <td>{{ZO_PEDIDO}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+
+<script>
+
+</script>
